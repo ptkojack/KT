@@ -6,20 +6,7 @@
     <title>Kinezyo Bantlama Derneği - Profesyonel Eğitimler</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        
-                /* Butonun tıklanabilir olması için pozisyonlama ve z-index ekliyoruz */
-        .slide-content .btn-group {
-            position: relative; /* z-index'in çalışması için gereklidir */
-            z-index: 10; /* Diğer katmanların üzerine çıkarır */
-        }
-
-        /* Eğer sadece buton etkileniyorsa */
-        .kongre-link {
-            position: relative;
-            z-index: 10;
-            pointer-events: auto; /* Tıklamayı zorla aktifleştir */
-        }
-/* GENEL STİLLER */
+        /* GENEL STİLLER */
         * {
             margin: 0;
             padding: 0;
@@ -210,24 +197,25 @@
         
         /* BANNER/CAROUSEL STİLLERİ */
         .hero {
-            height: 100vh;
+            height: calc(100vh - 80px);
+            min-height: 560px;
             position: relative;
             overflow: hidden;
+            background: #1d2b36;
         }
-        
+
         .carousel {
             height: 100%;
             position: relative;
         }
-        
+
         .carousel-slide {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             opacity: 0;
-            transition: opacity 1s ease-in-out;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
             background-size: cover;
             background-position: center;
             display: flex;
@@ -235,63 +223,186 @@
             justify-content: center;
             text-align: center;
         }
-        
+
         .carousel-slide.active {
             opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            z-index: 2;
         }
-        
+
         .slide-content {
             color: white;
             max-width: 800px;
+            margin: 0 20px;
             padding: 30px;
             background: rgba(0, 0, 0, 0.6);
             border-radius: 10px;
             backdrop-filter: blur(5px);
         }
-        
+
         .slide-content h1 {
             font-size: 3rem;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
-        
+
         .slide-content p {
             font-size: 1.2rem;
             margin-bottom: 30px;
             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
         }
-        
+
         .btn-group {
             display: flex;
             justify-content: center;
             gap: 20px;
             flex-wrap: wrap;
         }
-        
+
+        /* Afiş slaytları: afiş tam görünür, bilgiler yanında */
+        .poster-slide {
+            background: none;
+        }
+
+        .poster-slide .slide-bg {
+            position: absolute;
+            inset: -30px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) brightness(0.45);
+        }
+
+        .poster-layout {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 50px;
+            padding-top: 30px;
+            padding-bottom: 70px;
+            text-align: left;
+        }
+
+        .poster-info {
+            color: white;
+            max-width: 560px;
+        }
+
+        .poster-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        .poster-info h1 {
+            font-size: 2.8rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .event-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .event-meta i {
+            width: 22px;
+            color: var(--primary);
+        }
+
+        .event-trainers {
+            margin: 18px 0 28px;
+            color: #e3e9ee;
+            font-size: 1.05rem;
+        }
+
+        .poster-info .btn-group {
+            justify-content: flex-start;
+        }
+
+        .poster-image {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .poster-image img {
+            display: block;
+            max-height: 100%;
+            max-width: 46vw;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            background: white;
+        }
+
+        /* Önceki / sonraki okları */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .carousel-arrow.prev { left: 15px; }
+        .carousel-arrow.next { right: 15px; }
+
         /* Banner'daki nokta göstergeleri */
         .carousel-indicators {
             position: absolute;
-            bottom: 30px;
+            bottom: 25px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             gap: 10px;
+            z-index: 5;
         }
-        
+
         .indicator {
             width: 12px;
             height: 12px;
             border-radius: 50%;
+            border: none;
+            padding: 0;
             background: rgba(255, 255, 255, 0.5);
             cursor: pointer;
             transition: all 0.3s ease;
         }
-        
+
         .indicator.active {
             background: white;
             transform: scale(1.2);
         }
-        
+
         /* KISIMLAR */
         .section {
             padding: 80px 0;
@@ -581,30 +692,95 @@
                 font-size: 18px;
             }
         }
-        /* Tüm slaytları varsayılan olarak tıklanmaz yap */
-        .carousel-slide {
-            /* Görünürlüğü (opacity) değiştiren bir transition varsa bunu bozmaz */
-            pointer-events: none; 
-            
-            /* Eğer fade efekti kullanıyorsanız ve display:none kullanmıyorsanız bu şarttır */
-            visibility: hidden; 
-            opacity: 0;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-            
-            /* Pozisyonlama standart ise */
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        @media (max-width: 992px) {
+            .hero {
+                height: calc(100vh - 70px);
+            }
+
+            .poster-layout {
+                gap: 30px;
+            }
+
+            .poster-info h1 {
+                font-size: 2.1rem;
+            }
+
+            .event-meta {
+                font-size: 1.15rem;
+            }
         }
 
-        /* Sadece ACTIVE olan slaytı tıklanabilir ve görünür yap */
-        .carousel-slide.active {
-            pointer-events: auto; /* Tıklamayı aç */
-            visibility: visible;  /* Görünür yap */
-            opacity: 1;           /* Tam matlık */
-            z-index: 2;           /* Diğerlerinin üstüne çıkar */
+        @media (max-width: 768px) {
+            .hero {
+                height: calc(100svh - 70px);
+                min-height: 620px;
+            }
+
+            .poster-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(0, 1fr) auto;
+                gap: 16px;
+                padding-top: 20px;
+                padding-bottom: 55px;
+                text-align: center;
+            }
+
+            .poster-image {
+                order: -1;
+                min-height: 0;
+            }
+
+            .poster-image img {
+                max-width: 100%;
+            }
+
+            .poster-info {
+                max-width: none;
+            }
+
+            .poster-badge {
+                margin-bottom: 8px;
+                font-size: 0.75rem;
+            }
+
+            .poster-info h1 {
+                font-size: 1.4rem;
+                margin-bottom: 8px;
+            }
+
+            .event-meta {
+                justify-content: center;
+                font-size: 1rem;
+                margin-bottom: 4px;
+            }
+
+            .event-trainers {
+                display: none;
+            }
+
+            .poster-info .btn-group {
+                justify-content: center;
+                flex-direction: row;
+                gap: 10px;
+                margin-top: 12px;
+            }
+
+            .poster-info .btn {
+                padding: 10px 18px;
+                font-size: 0.8rem;
+            }
+
+            .carousel-arrow {
+                display: none;
+            }
+
+            .slide-content {
+                padding: 20px;
+            }
+
+            .slide-content p {
+                margin-bottom: 20px;
+            }
         }
     </style>
 </head>
@@ -615,7 +791,7 @@
             <!-- Logo Container -->
             <div class="logo-container">
                 <!-- Logo Resmi -->
-                <img src="KT\logo (KT).png" alt="Kinezyo Bantlama Derneği Logo" class="logo">
+                <img src="KT/logo%20(KT).png" alt="Kinezyo Bantlama Derneği Logo" class="logo">
                 
               
             </div>
@@ -672,37 +848,68 @@
     <!-- BANNER/CAROUSEL BÖLÜMÜ -->
     <section class="hero">
         <div class="carousel">
-            <!-- Slide 1 -->
-            <div class="carousel-slide active" style="background-image: url('KT/std-symp-2026-email-banner-04.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;">
-                <div class="slide-content">
-                    <h1>33rd Kinesio Medical Taping Research Symposium</h1>
-                    <p>Kinesio Taping Association International Presents: 33rd Kinesio Medical Taping Research Symposium in partnership with Istanbul Atlas University.</p>
-                    <div class="btn-group">
-                        <a href="kongre-sayfasi.html" 
-                            class="btn btn-primary kongre-link" 
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-external
-                            >
-                            KONGRE SAYFASI
-                        </a>
+            <!-- Slide: Ankara eğitimi (Şubat 2027) -->
+            <div class="carousel-slide poster-slide">
+                <div class="slide-bg" style="background-image: url('KT/ankara-egitim-2027-subat.jpg');"></div>
+                <div class="container poster-layout">
+                    <div class="poster-info">
+                        <span class="poster-badge">Yaklaşan Eğitim</span>
+                        <h1>Kinesio Foundations Course</h1>
+                        <p class="event-meta"><i class="fas fa-calendar-alt"></i> 20-21 Şubat 2027</p>
+                        <p class="event-meta"><i class="fas fa-map-marker-alt"></i> Ankara</p>
+                        <p class="event-trainers"><strong>Eğitmenler:</strong> Prof. Dr. Gül Baltacı, Doç. Dr. Umut Ziya Koçak</p>
+                        <div class="btn-group">
+                            <a href="egitimler.html" class="btn btn-primary">Detaylı Bilgi</a>
+                            <a href="mailto:bantlamakinezyo@gmail.com?subject=Kinesio%20Foundations%20Course%20-%20Ankara%2020-21%20Şubat%202027" class="btn btn-outline">Kayıt / İletişim</a>
+                        </div>
+                    </div>
+                    <div class="poster-image">
+                        <img src="KT/ankara-egitim-2027-subat.jpg" alt="Kinesio Foundations Course afişi - 20-21 Şubat 2027, Ankara">
                     </div>
                 </div>
             </div>
-            
-            <!-- Slide 1 -->
-            <div class="carousel-slide" style="background-image: url('KT/istanbul-egitim-2026.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;">
-                <div class="slide-content">
-                    <h1>Profesyonel Kinezyo Bantlama Eğitimleri</h1>
-                    <p>Türkiye'nin önde gelen kinezyo bantlama uzmanları ile bilimsel temelli eğitim programlarına katılarak mesleki becerilerinizi geliştirin.</p>
-                    <div class="btn-group">
-                        <a href="egitimler.html" class="btn btn-primary">EĞİTİMLERE KATIL</a>
-                        <a href="uye-ol.html" class="btn btn-outline">ÜYE OL</a>
+
+            <!-- Slide: İstanbul eğitimi (Şubat 2027) -->
+            <div class="carousel-slide poster-slide">
+                <div class="slide-bg" style="background-image: url('KT/istanbul-egitim-2027-subat.jpg');"></div>
+                <div class="container poster-layout">
+                    <div class="poster-info">
+                        <span class="poster-badge">Yaklaşan Eğitim</span>
+                        <h1>Kinesio Foundations Course</h1>
+                        <p class="event-meta"><i class="fas fa-calendar-alt"></i> 27-28 Şubat 2027</p>
+                        <p class="event-meta"><i class="fas fa-map-marker-alt"></i> İstanbul</p>
+                        <p class="event-trainers"><strong>Eğitmenler:</strong> Prof. Dr. Gül Baltacı, Doç. Dr. Umut Ziya Koçak</p>
+                        <div class="btn-group">
+                            <a href="egitimler.html" class="btn btn-primary">Detaylı Bilgi</a>
+                            <a href="mailto:bantlamakinezyo@gmail.com?subject=Kinesio%20Foundations%20Course%20-%20İstanbul%2027-28%20Şubat%202027" class="btn btn-outline">Kayıt / İletişim</a>
+                        </div>
+                    </div>
+                    <div class="poster-image">
+                        <img src="KT/istanbul-egitim-2027-subat.jpg" alt="Kinesio Foundations Course afişi - 27-28 Şubat 2027, İstanbul">
                     </div>
                 </div>
             </div>
-            
-            <!-- Slide 2 -->
+
+            <!-- Slide: Sempozyum -->
+            <div class="carousel-slide poster-slide">
+                <div class="slide-bg" style="background-image: url('KT/std-symp-2026-email-banner-04.jpg');"></div>
+                <div class="container poster-layout">
+                    <div class="poster-info">
+                        <span class="poster-badge">Sempozyum</span>
+                        <h1>33rd Kinesio Medical Taping Research Symposium</h1>
+                        <p class="event-meta"><i class="fas fa-calendar-alt"></i> 2-4 Ekim 2026</p>
+                        <p class="event-meta"><i class="fas fa-map-marker-alt"></i> İstanbul Atlas Üniversitesi</p>
+                        <div class="btn-group">
+                            <a href="kongre-sayfasi.html" class="btn btn-primary">Kongre Sayfası</a>
+                        </div>
+                    </div>
+                    <div class="poster-image">
+                        <img src="KT/std-symp-2026-email-banner-04.jpg" alt="33rd Kinesio Medical Taping Research Symposium afişi">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide: Pratik eğitim -->
             <div class="carousel-slide" style="background-image: url('KT/bg2.jpg');">
                 <div class="slide-content">
                     <h1>Uzman Eğitmenlerle Pratik Eğitim</h1>
@@ -713,8 +920,8 @@
                     </div>
                 </div>
             </div>
-            
-            <!-- Slide 3 -->
+
+            <!-- Slide: Sertifika -->
             <div class="carousel-slide" style="background-image: url('KT/bg5.jpg');">
                 <div class="slide-content">
                     <h1>Uluslararası Sertifikalı Eğitimler</h1>
@@ -726,14 +933,12 @@
                 </div>
             </div>
         </div>
-        
-        <!-- Carousel göstergeleri -->
-        <div class="carousel-indicators">
-            <div class="indicator active" data-slide="0"></div>
-            <div class="indicator" data-slide="1"></div>
-            <div class="indicator" data-slide="2"></div>
-            <div class="indicator" data-slide="3"></div>
-        </div>
+
+        <button class="carousel-arrow prev" aria-label="Önceki slayt"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-arrow next" aria-label="Sonraki slayt"><i class="fas fa-chevron-right"></i></button>
+
+        <!-- Carousel göstergeleri (JS ile oluşturulur) -->
+        <div class="carousel-indicators"></div>
     </section>
 
     <!-- HAKKIMIZDA BÖLÜMÜ -->
@@ -748,7 +953,7 @@
                     <h3>Kinezyo Bantlama Derneği</h3>
                     <p>2015 yılında kurulan Kinezyo Bantlama Derneği, Türkiye'de kinezyo bantlama alanında öncü bir kuruluştur. Amacımız, bu alanda çalışan profesyonellerin bilgi ve becerilerini geliştirmek, mesleki standartları yükseltmek ve kinezyo bantlamanın doğru ve etkili kullanımını yaygınlaştırmaktır.</p>
                     <p>Derneğimiz, alanında uzman eğitmenlerle birlikte bilimsel temelli eğitim programları düzenlemekte, ulusal ve uluslararası seminer, konferans ve workshoplar organize etmektedir. Üyelerimize sürekli eğitim ve gelişim fırsatları sunarak mesleki gelişimlerini desteklemekteyiz.</p>
-                    <a href="hakkimizda.html" class="btn btn-primary">Daha Fazla Bilgi</a>
+                    <a href="biz-kimiz.html" class="btn btn-primary">Daha Fazla Bilgi</a>
                 </div>
                 
                 <div class="about-image">
@@ -798,7 +1003,7 @@
                     <div class="card-content">
                         <h3>Sporcu Performansı için Bantlama</h3>
                         <p>Spor yaralanmalarında bantlama teknikleri, performans artırıcı uygulamalar ve rehabilitasyon süreçleri.</p>
-                        <a href="sporcu-egitimi.html" class="btn btn-primary">Detaylı Bilgi</a>
+                        <a href="egitimler.html" class="btn btn-primary">Detaylı Bilgi</a>
                     </div>
                 </div>
             </div>
@@ -825,7 +1030,7 @@
                     <h3>Hızlı Bağlantılar</h3>
                     <ul class="footer-links">
                         <li><a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a></li>
-                        <li><a href="hakkimizda.html"><i class="fas fa-info-circle"></i> Hakkımızda</a></li>
+                        <li><a href="biz-kimiz.html"><i class="fas fa-info-circle"></i> Hakkımızda</a></li>
                         <li><a href="egitimler.html"><i class="fas fa-graduation-cap"></i> Eğitimler</a></li>
                         <li><a href="etkinlikler.html"><i class="fas fa-calendar-alt"></i> Etkinlikler</a></li>
                         <li><a href="haberler.html"><i class="fas fa-newspaper"></i> Haberler</a></li>
@@ -840,7 +1045,7 @@
                         <li><a href="ileri-egitim.html"><i class="fas fa-book-open"></i> İleri Seviye Eğitim</a></li>
                         <li><a href="uzmanlik-egitimi.html"><i class="fas fa-book-reader"></i> Uzmanlık Eğitimi</a></li>
                         <li><a href="online-egitim.html"><i class="fas fa-laptop"></i> Online Eğitimler</a></li>
-                        <li><a href="seminerler.html"><i class="fas fa-chalkboard-teacher"></i> Seminer ve Workshoplar</a></li>
+                        <li><a href="egitimler.html"><i class="fas fa-chalkboard-teacher"></i> Seminer ve Workshoplar</a></li>
                     </ul>
                 </div>
                 
@@ -856,7 +1061,7 @@
             </div>
             
             <div class="copyright">
-                <p>&copy; 2025 Kinezyo Bantlama Derneği. Tüm hakları saklıdır. </p>
+                <p>&copy; <span id="year">2026</span> Kinezyo Bantlama Derneği. Tüm hakları saklıdır. </p>
                 <p> Designed by Umut Ziya Koçak </p>
             </div>
         </div>
@@ -902,45 +1107,42 @@
             }
         });
     });
-            // Carousel fonksiyonları
+    // Carousel fonksiyonları
     const slides = document.querySelectorAll('.carousel-slide');
-    const indicators = document.querySelectorAll('.indicator');
+    const indicatorBox = document.querySelector('.carousel-indicators');
+    const indicators = [];
     let currentSlide = 0;
-    
-    function nextSlide() {
-        goToSlide((currentSlide + 1) % slides.length);
-    }
-    
+    let timer;
+
+    slides.forEach((slide, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'indicator';
+        dot.setAttribute('aria-label', (i + 1) + '. slayt');
+        dot.addEventListener('click', () => { goToSlide(i); restart(); });
+        indicatorBox.appendChild(dot);
+        indicators.push(dot);
+    });
+
     function goToSlide(index) {
         slides[currentSlide].classList.remove('active');
         indicators[currentSlide].classList.remove('active');
-        currentSlide = index;
+        currentSlide = (index + slides.length) % slides.length;
         slides[currentSlide].classList.add('active');
         indicators[currentSlide].classList.add('active');
     }
-    
-    // Göstergeler için event listener
-    indicators.forEach(indicator => {
-        indicator.addEventListener('click', function() {
-            goToSlide(parseInt(this.getAttribute('data-slide')));
-        });
-    });
-    
-    // HARİCİ LİNK ÖZEL İŞLEMİ
-    document.querySelectorAll('a[data-external]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.stopImmediatePropagation();
-            e.preventDefault();
-            window.open(this.href, '_blank');
-        });
-    });
-    
-    // Otomatik geçişi başlat
-    const carouselInterval = setInterval(nextSlide, 5000);
-    
-    // İlk slaytı aktif et
+
+    function restart() {
+        clearInterval(timer);
+        timer = setInterval(() => goToSlide(currentSlide + 1), 6000);
+    }
+
+    document.querySelector('.carousel-arrow.prev').addEventListener('click', () => { goToSlide(currentSlide - 1); restart(); });
+    document.querySelector('.carousel-arrow.next').addEventListener('click', () => { goToSlide(currentSlide + 1); restart(); });
+
     goToSlide(0);
-    
+    restart();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
 });
     </script>
 </body>

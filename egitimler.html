@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biz Kimiz? - Kinezyo Bantlama Derneği</title>
+    <title>Eğitimler - Kinezyo Bantlama Derneği</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -524,6 +524,15 @@
                 padding: 20px;
             }
         }
+        .upcoming-trainings { margin-top: 30px; margin-bottom: 50px; }
+        .upcoming-title { text-align: center; margin-bottom: 25px; color: var(--secondary); }
+        .upcoming-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto; }
+        .upcoming-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; padding-bottom: 15px; }
+        .upcoming-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #eee; }
+        .upcoming-card h3 { margin: 15px 10px 5px; color: var(--dark); }
+        .upcoming-card p { color: #555; }
+        .upcoming-contact { text-align: center; margin-top: 25px; color: #555; }
+        .upcoming-contact a { color: var(--secondary); font-weight: 600; }
     </style>
 </head>
 <body>
@@ -534,7 +543,7 @@
             <div class="logo-container">
                 <div class="logo-container">
                 <!-- Logo Resmi -->
-                <img src="KT\logo (KT).png" alt="Kinezyo Bantlama Derneği Logo" class="logo">
+                <img src="KT/logo%20(KT).png" alt="Kinezyo Bantlama Derneği Logo" class="logo">
                 
               
                 </div>
@@ -603,14 +612,22 @@
         </div>
     </section>
 
-    <div class="container" style="margin-top: 30px; margin-bottom: 50px;">
-    <div class="row justify-content-center">
-        <div class="col-12 col-lg-10">
-            <img src="KT/istanbul-egitim-2026.jpg" 
-                 class="img-fluid w-100 shadow rounded" 
-                 alt="İstanbul Eğitim 2026 Şubat Afişi"
-                 style="border: 1px solid #ddd;">
+    <div class="container upcoming-trainings">
+        <h2 class="upcoming-title">Yaklaşan Eğitimler</h2>
+        <div class="upcoming-grid">
+            <div class="upcoming-card">
+                <img src="KT/ankara-egitim-2027-subat.jpg" alt="Kinesio Foundations Course afişi - 20-21 Şubat 2027, Ankara">
+                <h3>Kinesio Foundations Course</h3>
+                <p><i class="fas fa-calendar-alt"></i> 20-21 Şubat 2027 &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> Ankara</p>
+            </div>
+            <div class="upcoming-card">
+                <img src="KT/istanbul-egitim-2027-subat.jpg" alt="Kinesio Foundations Course afişi - 27-28 Şubat 2027, İstanbul">
+                <h3>Kinesio Foundations Course</h3>
+                <p><i class="fas fa-calendar-alt"></i> 27-28 Şubat 2027 &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> İstanbul</p>
+            </div>
         </div>
+        <p class="upcoming-contact">Eğitmenler: Prof. Dr. Gül Baltacı, Doç. Dr. Umut Ziya Koçak<br>
+            Kayıt ve bilgi için: <a href="tel:+905052284879">0505 228 48 79</a> · <a href="mailto:bantlamakinezyo@gmail.com">bantlamakinezyo@gmail.com</a></p>
     </div>
     </div>
             
@@ -677,7 +694,7 @@
                     <h3>Hızlı Bağlantılar</h3>
                     <ul class="footer-links">
                         <li><a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a></li>
-                        <li><a href="hakkimizda.html"><i class="fas fa-info-circle"></i> Hakkımızda</a></li>
+                        <li><a href="biz-kimiz.html"><i class="fas fa-info-circle"></i> Hakkımızda</a></li>
                         <li><a href="egitimler.html"><i class="fas fa-graduation-cap"></i> Eğitimler</a></li>
                         <li><a href="etkinlikler.html"><i class="fas fa-calendar-alt"></i> Etkinlikler</a></li>
                         <li><a href="haberler.html"><i class="fas fa-newspaper"></i> Haberler</a></li>
@@ -692,7 +709,7 @@
                         <li><a href="ileri-egitim.html"><i class="fas fa-book-open"></i> İleri Seviye Eğitim</a></li>
                         <li><a href="uzmanlik-egitimi.html"><i class="fas fa-book-reader"></i> Uzmanlık Eğitimi</a></li>
                         <li><a href="online-egitim.html"><i class="fas fa-laptop"></i> Online Eğitimler</a></li>
-                        <li><a href="seminerler.html"><i class="fas fa-chalkboard-teacher"></i> Seminer ve Workshoplar</a></li>
+                        <li><a href="egitimler.html"><i class="fas fa-chalkboard-teacher"></i> Seminer ve Workshoplar</a></li>
                     </ul>
                 </div>
                 
