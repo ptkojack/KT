@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinlik Takvimi - Kinezyo Bantlama Derneği</title>
+    <meta name="description" content="Kinezyo Bantlama Derneği eğitim, kurs ve sempozyum takvimi.">
+    <link rel="icon" href="KT/logo%20(KT).png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+    <!-- ÜST MENÜ -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo-container" aria-label="Ana Sayfa">
+                <img src="KT/logo%20(KT).png" alt="Kinezyo Bantlama Derneği Logo" class="logo">
+            </a>
+
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link dropdown-toggle" aria-haspopup="true">Hakkımızda <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="biz-kimiz.html" class="dropdown-item">Biz Kimiz?</a></li>
+                        <li><a href="faaliyet-alanlari.html" class="dropdown-item">Faaliyet Alanları</a></li>
+                        <li><a href="kurucu-uyeler.html" class="dropdown-item">Dernek Kurucu Üyeleri</a></li>
+                        <li><a href="kurullar.html" class="dropdown-item">Kurullar</a></li>
+                        <li><a href="tuzuk.html" class="dropdown-item">Tüzük</a></li>
+                        <li><a href="uygulayicilar.html" class="dropdown-item">Kinezyo Bantlama Uygulayıcıları</a></li>
+                        <li><a href="bant-nedir.html" class="dropdown-item">Bant ve Bantlama Nedir?</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link dropdown-toggle" aria-haspopup="true">Eğitimler <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="egitimler.html" class="dropdown-item">Yaklaşan Eğitimler</a></li>
+                        <li><a href="temel-egitim.html" class="dropdown-item">Temel Eğitim</a></li>
+                        <li><a href="ileri-egitim.html" class="dropdown-item">İleri Seviye Eğitim</a></li>
+                        <li><a href="uzmanlik-egitimi.html" class="dropdown-item">Uzmanlık Eğitimi</a></li>
+                        <li><a href="online-egitim.html" class="dropdown-item">Online Eğitimler</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link dropdown-toggle" aria-haspopup="true">Etkinlikler <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="etkinlikler.html" class="dropdown-item">Etkinlik Takvimi</a></li>
+                        <li><a href="kongre-sayfasi.html" class="dropdown-item">Sempozyum 2026</a></li>
+                        <li><a href="haberler.html" class="dropdown-item">Haberler ve Duyurular</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link dropdown-toggle" aria-haspopup="true">Üyelik <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="uye-ol.html#kosullar" class="dropdown-item">Üyelik Koşulları</a></li>
+                        <li><a href="uye-ol.html#basvuru" class="dropdown-item">Üyelik Başvurusu</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="iletisim.html" class="nav-link">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="page-banner" style="background-image: url('KT/bg6.jpg');">
+        <div class="banner-content">
+            <h1>Etkinlik Takvimi</h1>
+            <p>Eğitimlerimiz, kurslarımız ve bilimsel etkinliklerimiz</p>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li>Etkinlik Takvimi</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- İÇERİK -->
+    <div class="container">
+        <section class="content-section">
+
+            <h2>Yaklaşan Etkinlikler</h2>
+            <p class="lead">Derneğimizin düzenlediği ve destek verdiği eğitim ve etkinlikler aşağıda yer almaktadır. Afişe tıklayarak büyük halini görebilir, <strong>Takvime Ekle</strong> butonuyla etkinliği telefonunuzun veya bilgisayarınızın takvimine kaydedebilirsiniz.</p>
+            <div class="event-list" data-etkinlikler="yaklasan"></div>
+
+            <h2 style="margin-top: 60px;">Geçmiş Etkinlikler</h2>
+            <div class="event-list" data-etkinlikler="gecmis" data-bos="Henüz listelenen geçmiş etkinlik bulunmuyor."></div>
+
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Kinezyo Bantlama Derneği</h3>
+                    <p>Kinezyo bantlamanın bilimsel temelli, doğru ve etkili kullanımını yaygınlaştırmak için eğitimler ve bilimsel etkinlikler düzenliyoruz.</p>
+                    <div class="social-links">
+                        <a href="mailto:bantlamakinezyo@gmail.com" aria-label="E-posta gönder"><i class="fas fa-envelope"></i></a>
+                        <a href="tel:+905052284879" aria-label="Telefon et"><i class="fas fa-phone"></i></a>
+                        <a href="iletisim.html" aria-label="Adres ve harita"><i class="fas fa-map-marker-alt"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Hızlı Bağlantılar</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a></li>
+                        <li><a href="biz-kimiz.html"><i class="fas fa-info-circle"></i> Hakkımızda</a></li>
+                        <li><a href="etkinlikler.html"><i class="fas fa-calendar-alt"></i> Etkinlik Takvimi</a></li>
+                        <li><a href="haberler.html"><i class="fas fa-newspaper"></i> Haberler ve Duyurular</a></li>
+                        <li><a href="uye-ol.html"><i class="fas fa-user-plus"></i> Üyelik</a></li>
+                        <li><a href="iletisim.html"><i class="fas fa-envelope"></i> İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Eğitimler</h3>
+                    <ul class="footer-links">
+                        <li><a href="egitimler.html"><i class="fas fa-graduation-cap"></i> Yaklaşan Eğitimler</a></li>
+                        <li><a href="temel-egitim.html"><i class="fas fa-book"></i> Temel Eğitim</a></li>
+                        <li><a href="ileri-egitim.html"><i class="fas fa-book-open"></i> İleri Seviye Eğitim</a></li>
+                        <li><a href="uzmanlik-egitimi.html"><i class="fas fa-book-reader"></i> Uzmanlık Eğitimi</a></li>
+                        <li><a href="online-egitim.html"><i class="fas fa-laptop"></i> Online Eğitimler</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>İletişim</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> <span>İzmir Cad. Ihlamur Sok. 8/16 Kızılay / Ankara</span></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+905052284879">+90 505 228 48 79</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:bantlamakinezyo@gmail.com">bantlamakinezyo@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; <span class="js-yil">2026</span> Kinezyo Bantlama Derneği. Tüm hakları saklıdır.</p>
+                <p>Designed by Umut Ziya Koçak</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/veriler.js"></script>
+    <script src="assets/js/site.js"></script>
+</body>
+</html>
